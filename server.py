@@ -1,5 +1,6 @@
 import socket
 import json
+import subprocess
 
 ipInput = input("Enter the IP address to listen on (standard: 0.0.0.0): ")
 ip = ipInput if ipInput else '0.0.0.0'
@@ -30,6 +31,8 @@ def target_communication():
             break
         elif command[:3].lower() == 'cd ':
             pass
+        elif command.lower() == 'clear':
+            subprocess.run('clear', shell=True)
         else:
             result = reliableRecv()
             print(result)

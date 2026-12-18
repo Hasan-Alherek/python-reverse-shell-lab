@@ -39,6 +39,8 @@ def shell():
             break
         elif command[:3].lower() == 'cd ':
             os.chdir(command[3:])
+        elif command.lower() == 'clear':
+            pass
         else:
             execute = subprocess.Popen(command, 
                                        shell=True, 
