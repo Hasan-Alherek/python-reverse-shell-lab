@@ -28,6 +28,8 @@ def target_communication():
         reliableSend(command)
         if command.lower() == 'exit':
             break
+        elif command[:3].lower() == 'cd ':
+            pass
         else:
             result = reliableRecv()
             print(result)
