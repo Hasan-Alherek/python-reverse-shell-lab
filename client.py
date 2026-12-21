@@ -3,6 +3,7 @@ import socket
 import time
 import json
 import subprocess
+import sys
 
 ip = '0.0.0.0'
 port = 4444
@@ -31,6 +32,10 @@ def connection ():
             socketConnection.close()
         except:
             connection()
+        finally:
+            socketConnection.close()
+            sys.exit(0)
+        break
 
 def downloadFile(fileName):
     with open(fileName, 'wb') as file:
